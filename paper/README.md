@@ -5,6 +5,9 @@
 - `manuscript.docx` — built from the above, figures and references included.
   Opens in Word / Google Docs.
 - `refs.bib` — bibliography.
+- `progress_report.md` / `progress_report.docx` — supervisor-facing summary of
+  what this version adds relative to the base paper, with the cluster plan and
+  open questions. Rebuild it the same way as the manuscript.
 
 ## Rebuild
 
