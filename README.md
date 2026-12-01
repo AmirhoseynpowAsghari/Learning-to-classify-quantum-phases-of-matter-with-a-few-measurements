@@ -306,3 +306,23 @@ python3 scripts/fig5_compute.py && python3 scripts/fig5_plot.py   # ~4 min
 `notes/P1_scaling_and_shots.md` holds the working notes and caveats behind
 figure 4. The full-resolution grids, larger `l`, the SPT model and 2D lattices
 are specified in `paper/README.md` and `notes/cluster_jobs.md` as cluster runs.
+
+## Persian report (PDF)
+
+`report/Persian_Report_V2.pdf` — 28-page Farsi report for a supervisor, with
+B Nazanin typesetting, right-to-left text shaping, 25 rendered formulas
+(matplotlib mathtext, so no LaTeX install is needed), 5 figures and 13 tables.
+It walks through the base paper's three figures panel by panel, then the two
+new results, with the mathematics derived step by step.
+
+Rebuild it with:
+
+```bash
+pip install fpdf2 uharfbuzz
+python3 scripts/render_formulas_v2.py          # assets/formulas/v2/*.png
+python3 scripts/generate_persian_report_v2.py  # -> report/Persian_Report_V2.pdf
+```
+
+Content lives in `scripts/report_fa_v2_content.py` (one block per paragraph,
+heading, table, figure or formula); the layout engine is shared with the
+earlier report in `scripts/generate_persian_report.py`.
