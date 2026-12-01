@@ -76,7 +76,7 @@ def sector_ground_state(ops: ANNNIOperators, k: float, h: float, sector: str) ->
         evals, evecs = eigsh(Hsub, k=1, which="SA")
         v_sub = evecs[:, 0]
     full = np.zeros(2 ** ops.N, dtype=float)
-    full[idx] = v_sub
+    full[idx] = np.asarray(v_sub).real  # H is real symmetric
     return full
 
 

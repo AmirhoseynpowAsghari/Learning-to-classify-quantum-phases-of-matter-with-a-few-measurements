@@ -1,0 +1,447 @@
+{
+  "config": {
+    "N_SIM": 50,
+    "N_EMUL": [
+      50,
+      100,
+      200,
+      400,
+      800
+    ],
+    "C_GRID": [
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "N_REPS": 12,
+    "N_FOLDS": 5,
+    "SEED": 20251201,
+    "FS_N": [
+      16,
+      24,
+      32,
+      48
+    ],
+    "FS_PAIRS": [
+      [
+        [
+          0.3,
+          0.25
+        ],
+        [
+          0.3,
+          1.5
+        ]
+      ],
+      [
+        [
+          0.3,
+          0.25
+        ],
+        [
+          0.3,
+          2.0
+        ]
+      ],
+      [
+        [
+          0.5,
+          0.25
+        ],
+        [
+          0.5,
+          1.0
+        ]
+      ],
+      [
+        [
+          0.2,
+          0.25
+        ],
+        [
+          0.2,
+          1.5
+        ]
+      ],
+      [
+        [
+          0.9,
+          0.2
+        ],
+        [
+          0.9,
+          1.0
+        ]
+      ]
+    ]
+  },
+  "psd": {
+    "b/global": {
+      "min_eig": -4.668796693335526e-15,
+      "n_negative": 0,
+      "trace": 160.0,
+      "eff_rank": 4.642390722195941
+    },
+    "b/amplitude": {
+      "min_eig": -3.1835165479826728e-15,
+      "n_negative": 0,
+      "trace": 160.0,
+      "eff_rank": 3.26834595164492
+    },
+    "b/intensive": {
+      "min_eig": -1.1929770723668007,
+      "n_negative": 27,
+      "trace": 160.0,
+      "eff_rank": 1.4258104859308938
+    },
+    "c/global": {
+      "min_eig": -1.4898038573322367e-15,
+      "n_negative": 0,
+      "trace": 80.0,
+      "eff_rank": 9.304601330179695
+    },
+    "c/amplitude": {
+      "min_eig": -2.5244028353384852e-08,
+      "n_negative": 0,
+      "trace": 80.0,
+      "eff_rank": 8.65469853264335
+    },
+    "c/intensive": {
+      "min_eig": -0.6082436525950841,
+      "n_negative": 30,
+      "trace": 80.0,
+      "eff_rank": 4.018647716674312
+    }
+  },
+  "accuracy": {
+    "b/global": {
+      "50": 0.972,
+      "100": 0.9464,
+      "200": 0.7587,
+      "400": 0.7599,
+      "800": 0.7529
+    },
+    "b/amplitude": {
+      "50": 0.9767,
+      "100": 0.972,
+      "200": 0.9464,
+      "400": 0.7587,
+      "800": 0.7599
+    },
+    "b/intensive": {
+      "50": 0.9615,
+      "100": 0.9615,
+      "200": 0.9615,
+      "400": 0.9615,
+      "800": 0.9615
+    },
+    "c/global": {
+      "50": 0.3462,
+      "100": 0.2238,
+      "200": 0.0676,
+      "400": 0.0583,
+      "800": 0.0455
+    },
+    "c/amplitude": {
+      "50": 0.5932,
+      "100": 0.3462,
+      "200": 0.2238,
+      "400": 0.0676,
+      "800": 0.0583
+    },
+    "c/intensive": {
+      "50": 0.9452,
+      "100": 0.9452,
+      "200": 0.9452,
+      "400": 0.9452,
+      "800": 0.9452
+    }
+  },
+  "shots": [
+    {
+      "dataset": "b",
+      "variant": "global",
+      "n_sites": 50,
+      "S90": 100.0,
+      "S90_nn": 100.0
+    },
+    {
+      "dataset": "b",
+      "variant": "global",
+      "n_sites": 100,
+      "S90": 1000.0,
+      "S90_nn": 100.0
+    },
+    {
+      "dataset": "b",
+      "variant": "global",
+      "n_sites": 200,
+      "S90": null,
+      "S90_nn": 10000.0
+    },
+    {
+      "dataset": "b",
+      "variant": "global",
+      "n_sites": 400,
+      "S90": null,
+      "S90_nn": 1000000.0
+    },
+    {
+      "dataset": "b",
+      "variant": "global",
+      "n_sites": 800,
+      "S90": null,
+      "S90_nn": null
+    },
+    {
+      "dataset": "b",
+      "variant": "amplitude",
+      "n_sites": 50,
+      "S90": 1000.0,
+      "S90_nn": 1000.0
+    },
+    {
+      "dataset": "b",
+      "variant": "amplitude",
+      "n_sites": 100,
+      "S90": 1000.0,
+      "S90_nn": 1000.0
+    },
+    {
+      "dataset": "b",
+      "variant": "amplitude",
+      "n_sites": 200,
+      "S90": 100000.0,
+      "S90_nn": 10000.0
+    },
+    {
+      "dataset": "b",
+      "variant": "amplitude",
+      "n_sites": 400,
+      "S90": null,
+      "S90_nn": 1000000.0
+    },
+    {
+      "dataset": "b",
+      "variant": "amplitude",
+      "n_sites": 800,
+      "S90": null,
+      "S90_nn": null
+    },
+    {
+      "dataset": "b",
+      "variant": "intensive",
+      "n_sites": 50,
+      "S90": null,
+      "S90_nn": null
+    },
+    {
+      "dataset": "b",
+      "variant": "intensive",
+      "n_sites": 100,
+      "S90": null,
+      "S90_nn": null
+    },
+    {
+      "dataset": "b",
+      "variant": "intensive",
+      "n_sites": 200,
+      "S90": null,
+      "S90_nn": null
+    },
+    {
+      "dataset": "b",
+      "variant": "intensive",
+      "n_sites": 400,
+      "S90": null,
+      "S90_nn": null
+    },
+    {
+      "dataset": "b",
+      "variant": "intensive",
+      "n_sites": 800,
+      "S90": null,
+      "S90_nn": null
+    },
+    {
+      "dataset": "c",
+      "variant": "global",
+      "n_sites": 50,
+      "S90": null,
+      "S90_nn": 10000.0
+    },
+    {
+      "dataset": "c",
+      "variant": "global",
+      "n_sites": 100,
+      "S90": null,
+      "S90_nn": 100000000.0
+    },
+    {
+      "dataset": "c",
+      "variant": "global",
+      "n_sites": 200,
+      "S90": null,
+      "S90_nn": null
+    },
+    {
+      "dataset": "c",
+      "variant": "global",
+      "n_sites": 400,
+      "S90": null,
+      "S90_nn": null
+    },
+    {
+      "dataset": "c",
+      "variant": "global",
+      "n_sites": 800,
+      "S90": null,
+      "S90_nn": null
+    },
+    {
+      "dataset": "c",
+      "variant": "amplitude",
+      "n_sites": 50,
+      "S90": null,
+      "S90_nn": 100000.0
+    },
+    {
+      "dataset": "c",
+      "variant": "amplitude",
+      "n_sites": 100,
+      "S90": null,
+      "S90_nn": 100000000.0
+    },
+    {
+      "dataset": "c",
+      "variant": "amplitude",
+      "n_sites": 200,
+      "S90": null,
+      "S90_nn": null
+    },
+    {
+      "dataset": "c",
+      "variant": "amplitude",
+      "n_sites": 400,
+      "S90": null,
+      "S90_nn": null
+    },
+    {
+      "dataset": "c",
+      "variant": "amplitude",
+      "n_sites": 800,
+      "S90": null,
+      "S90_nn": null
+    },
+    {
+      "dataset": "c",
+      "variant": "intensive",
+      "n_sites": 50,
+      "S90": null,
+      "S90_nn": null
+    },
+    {
+      "dataset": "c",
+      "variant": "intensive",
+      "n_sites": 100,
+      "S90": null,
+      "S90_nn": null
+    },
+    {
+      "dataset": "c",
+      "variant": "intensive",
+      "n_sites": 200,
+      "S90": null,
+      "S90_nn": null
+    },
+    {
+      "dataset": "c",
+      "variant": "intensive",
+      "n_sites": 400,
+      "S90": null,
+      "S90_nn": null
+    },
+    {
+      "dataset": "c",
+      "variant": "intensive",
+      "n_sites": 800,
+      "S90": null,
+      "S90_nn": null
+    }
+  ],
+  "shots_analytic": {
+    "b": {
+      "decay_rate_median": 0.00024017336481485456,
+      "decay_rate_p84": 0.013983381448251758,
+      "per_N": {
+        "50": {
+          "median": 0.040972323471060015,
+          "p16": 0.0401561196286824,
+          "p84": 0.16193865633984236,
+          "p99": 1.2015048528243937
+        },
+        "100": {
+          "median": 0.010492070794610463,
+          "p16": 0.010078212147772644,
+          "p84": 0.16390080261142745,
+          "p99": 9.402057639734405
+        },
+        "200": {
+          "median": 0.002752088978462722,
+          "p16": 0.0025392590024543864,
+          "p84": 0.6715868274858785,
+          "p99": 2572.4916942175387
+        },
+        "400": {
+          "median": 0.0007573996381709406,
+          "p16": 0.0006447836282221951,
+          "p84": 45.10288670382389,
+          "p99": 1019993376.8911994
+        },
+        "800": {
+          "median": 0.00022946200424175386,
+          "p16": 0.00016629837095912418,
+          "p84": 813708.1569471636,
+          "p99": 8.784718314426237e+20
+        }
+      }
+    },
+    "c": {
+      "decay_rate_median": 0.04333658802575399,
+      "decay_rate_p84": 0.06993964154378983,
+      "per_N": {
+        "50": {
+          "median": 3.0489081586339117,
+          "p16": 0.16919937011457412,
+          "p84": 43.601378526464394,
+          "p99": 144.0934167229142
+        },
+        "100": {
+          "median": 58.099072004424315,
+          "p16": 0.1789276818051897,
+          "p84": 11881.761700223307,
+          "p99": 129861.48448505084
+        },
+        "200": {
+          "median": 84387.9376813542,
+          "p16": 0.8003781337531285,
+          "p84": 3529418847.3632336,
+          "p99": 422819799428.9502
+        },
+        "400": {
+          "median": 712145347222.27,
+          "p16": 64.06059611368188,
+          "p84": 1.2456970567884084e+21,
+          "p99": 1.8086483949551812e+25
+        },
+        "800": {
+          "median": 2.0287514747128878e+26,
+          "p16": 1641512.2536357113,
+          "p84": 6.207386764664506e+44,
+          "p99": 1.3700561871174414e+53
+        }
+      }
+    }
+  }
+}

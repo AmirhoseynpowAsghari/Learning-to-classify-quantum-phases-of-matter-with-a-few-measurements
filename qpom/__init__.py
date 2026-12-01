@@ -15,6 +15,7 @@ and the shared machine-learning machinery:
 * ``qpom.kernel``   -- squared-fidelity quantum kernel, k(x,y)=|<psi_x|psi_y>|^2
 * ``qpom.svm``      -- kernel SVM classifier (appendix A) built on the kernel
 * ``qpom.genbound`` -- appendix D generalization-error bound B = Tr sqrt(K)
+* ``qpom.shots``    -- swap-test shot budget / measurement-cost model (follow-up project)
 
 No official code or data accompanies the paper (its data-availability
 statement says "No new data were created or analysed in this study"), so

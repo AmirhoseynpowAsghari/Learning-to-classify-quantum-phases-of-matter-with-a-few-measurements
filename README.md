@@ -258,3 +258,28 @@ parameters used in each run.
   misclassification near h=0 (visible as the yellow SPT region overreaching
   into the h<0.1 column where the antiferromagnetic/paramagnetic phases
   should dominate instead).
+
+## Beyond the paper: does the method scale? (`notes/P1_scaling_and_shots.md`)
+
+`scripts/fig4_compute.py` / `fig4_plot.py` are the first experiment of a
+follow-up project built on this codebase. They ask the question the paper's
+title raises but does not answer: **how many shots per kernel entry are needed
+as the system grows?**
+
+Using only the cached N = 50 kernels plus 36 new DMRG runs at N = 16...48
+(which validate the extrapolation), the answer is that the squared-fidelity
+kernel concentrates towards the *identity* matrix as N grows — self-overlap is
+1 by normalisation while every other overlap decays like exp(-aN) — so the
+SVM's decision function becomes input-independent while a nearest-neighbour
+rule on the same kernel survives. Rescaling the kernel per site (`k**(1/N)`)
+fixes that but is not positive semi-definite, collapses to a rank-1 matrix, and
+needs the *relative* precision of an exponentially small number, so its shot
+budget exp(2aN)/(N^2 eps^2) is the worst of the three.
+
+See `notes/P1_scaling_and_shots.md` for the numbers, the finite-size check, the
+caveats, and the proposed way out (a subsystem-fidelity kernel on l sites).
+
+```bash
+python3 scripts/fig4_compute.py    # ~40 s, DMRG results cached
+python3 scripts/fig4_plot.py       # figures/figure4.png
+```
