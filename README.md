@@ -283,3 +283,26 @@ caveats, and the proposed way out (a subsystem-fidelity kernel on l sites).
 python3 scripts/fig4_compute.py    # ~40 s, DMRG results cached
 python3 scripts/fig4_plot.py       # figures/figure4.png
 ```
+
+## The follow-up paper (`paper/`, `figures/figure5.png`)
+
+`paper/manuscript.md` (and the compiled `paper/manuscript.docx`) is a
+self-contained manuscript built on the two experiments above:
+
+> **Locality restores the few-measurement promise: subsystem-fidelity kernels
+> for classifying quantum phases of matter**
+
+Its two results are figure 4 (the global kernel concentrates towards the
+identity as N grows, so the shot budget is exponential) and figure 5 (the
+*fixed* version: the fidelity kernel restricted to a block of `l` sites is
+PSD by construction, independent of N, blind to the Z2 sector, and reaches
+0.98 accuracy at `l = 3-4` for O(10^3) shots). Reproduce both with:
+
+```bash
+python3 scripts/fig4_compute.py && python3 scripts/fig4_plot.py   # ~40 s
+python3 scripts/fig5_compute.py && python3 scripts/fig5_plot.py   # ~4 min
+```
+
+`notes/P1_scaling_and_shots.md` holds the working notes and caveats behind
+figure 4. The full-resolution grids, larger `l`, the SPT model and 2D lattices
+are specified in `paper/README.md` and `notes/cluster_jobs.md` as cluster runs.
