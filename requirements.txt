@@ -3,3 +3,8 @@ scipy
 matplotlib
 scikit-learn
 quimb
+# report generation (Persian PDF): fpdf2 + uharfbuzz for RTL shaping,
+# pymupdf only for the page-preview utility used to check the output
+fpdf2
+uharfbuzz
+pymupdf

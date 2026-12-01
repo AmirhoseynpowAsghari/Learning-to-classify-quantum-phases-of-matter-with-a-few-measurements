@@ -23,7 +23,13 @@ from report_content_fa import CONTENT  # noqa: E402
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONT_DIR = os.path.join(HERE, "assets", "fonts")
-MPL_FONT_DIR = "/usr/local/lib/python3.11/dist-packages/matplotlib/mpl-data/fonts/ttf"
+# DejaVu (used as the Latin/numeric fallback font) ships with matplotlib; derive
+# its location from the installed package instead of hard-coding a system path.
+import matplotlib  # noqa: E402
+
+MPL_FONT_DIR = os.path.join(
+    os.path.dirname(matplotlib.__file__), "mpl-data", "fonts", "ttf"
+)
 OUT_DIR = os.path.join(HERE, "report")
 OUT_PATH = os.path.join(OUT_DIR, "Persian_Report.pdf")
 
@@ -191,44 +197,65 @@ class ReportPDF(FPDF):
         self.set_y(y0 + box_h + 4)
 
     def block_table(self, headers, rows):
+        """RTL table with measured row heights and header repetition per page."""
         n = len(headers)
         col_w = CONTENT_W / n
-        row_h = 8.5
-        if self.get_y() + row_h * (len(rows) + 1) > PAGE_H - MARGIN and self.get_y() > MARGIN + 20:
-            self.add_page()
-        # header row (right-to-left: headers[0] rightmost)
-        y = self.get_y()
-        self.set_fill_color(30, 60, 120)
-        self.set_text_color(255, 255, 255)
+        hl, bl = 6.2, 5.8      # header / body line heights in mm
+        min_row = 8.5
+
         self.set_font("BNazanin", size=10.5)
-        for i, htext in enumerate(headers):
-            x = MARGIN + CONTENT_W - col_w * (i + 1)
-            self.set_xy(x, y)
-            self.multi_cell(col_w, row_h, htext, align="C", border=1, fill=True,
-                             new_x="LEFT", new_y="TOP", max_line_height=row_h)
-        self.set_text_color(0, 0, 0)
-        self.set_y(y + row_h)
-        fill = False
+        hh = []
+        for htext in headers:
+            lines = self.multi_cell(col_w - 2, hl, htext, align="C",
+                                    dry_run=True, output="LINES")
+            hh.append(max(1, len(lines)) * hl + 4.5)
+        head_h = max(min_row + 2.5, max(hh))
+
+        heights = []
         for row in rows:
-            # measure needed height
             self.set_font("BNazanin", size=10)
-            heights = []
-            for i, cell_text in enumerate(row):
-                lines = self.multi_cell(col_w - 2, 5.2, str(cell_text), align="C",
-                                         dry_run=True, output="LINES")
-                heights.append(max(1, len(lines)) * 5.2 + 2)
-            rh = max(row_h, max(heights))
-            if self.get_y() + rh > PAGE_H - MARGIN:
+            hs = []
+            for cell_text in row:
+                lines = self.multi_cell(col_w - 2, bl, str(cell_text), align="C",
+                                        dry_run=True, output="LINES")
+                hs.append(max(1, len(lines)) * bl + 3)
+            heights.append(max(min_row, max(hs)))
+
+        if (self.get_y() + head_h + sum(heights) > PAGE_H - MARGIN
+                and self.get_y() > MARGIN + 20):
+            self.add_page()
+
+        def draw_header(y0):
+            self.set_fill_color(30, 60, 120)
+            self.set_text_color(255, 255, 255)
+            self.set_font("BNazanin", size=10.5)
+            for i, htext in enumerate(headers):
+                x = MARGIN + CONTENT_W - col_w * (i + 1)
+                self.set_xy(x, y0)
+                self.multi_cell(col_w, head_h, htext, align="C", border=1, fill=True,
+                                 new_x="LEFT", new_y="TOP", max_line_height=hl)
+            self.set_text_color(0, 0, 0)
+
+        y = self.get_y()
+        draw_header(y)
+        y += head_h
+        fill = False
+        for row, rh in zip(rows, heights):
+            if y + rh > PAGE_H - MARGIN:
+                self.set_y(y)
                 self.add_page()
-            y = self.get_y()
+                y = self.get_y()
+                draw_header(y)
+                y += head_h
             self.set_fill_color(245, 247, 252) if fill else self.set_fill_color(255, 255, 255)
             for i, cell_text in enumerate(row):
                 x = MARGIN + CONTENT_W - col_w * (i + 1)
                 self.set_xy(x, y)
                 self.multi_cell(col_w, rh, str(cell_text), align="C", border=1,
-                                 fill=True, new_x="LEFT", new_y="TOP", max_line_height=5.2)
-            self.set_y(y + rh)
+                                 fill=True, new_x="LEFT", new_y="TOP", max_line_height=bl)
+            y += rh
             fill = not fill
+        self.set_y(y)
         self.ln(4)
 
     def block_space(self, mm):
